@@ -40,7 +40,7 @@ Payments already received are never changed or deleted.
 | `tchin-caisse` | add face payment at the till to a shop's software |
 | `tchin-verifier` | check an integration before the first real payment |
 
-These three read the API documentation published on `tchin.tech`, so they stay up to date.
+These three look up the API documentation with the `aide_tchin` tool of the server above (read-only, public information). They install nothing and run no Tchin program.
 
 ## Install
 
