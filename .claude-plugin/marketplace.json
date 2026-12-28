@@ -8,8 +8,8 @@
     {
       "name": "tchin",
       "source": "./",
-      "description": "Tchin payments (Togo, Benin, Burkina Faso): pay a Tchin link, your account, PDF statements, payment links, reminders and WhatsApp selling.",
-      "version": "1.0.2"
+      "description": "Tchin payments in West Africa: read your account, sales and PDF statements; create, change and delete your payment links; write reminders and WhatsApp messages. You pay on tchin.tech: the plugin never sends or withdraws money.",
+      "version": "1.1.0"
     }
   ]
 }

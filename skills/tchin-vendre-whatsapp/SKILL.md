@@ -1,11 +1,11 @@
 ---
 name: tchin-vendre-whatsapp
-description: Vendre sur WhatsApp avec Tchin - créer le lien de paiement d'un produit, écrire le message de vente ou le statut, puis voir qui a payé et désactiver le lien quand le stock est fini.
+description: "Vendre sur WhatsApp avec Tchin - créer le lien de paiement d'un produit, écrire le message de vente ou le statut, puis voir qui a payé et désactiver le lien quand le stock est fini."
 ---
 
 # Vendre sur WhatsApp avec Tchin
 
-Tu aides un commerçant à vendre sur WhatsApp (messages, statuts, groupes) avec des liens de paiement Tchin : le client clique, paie par Mobile Money, compte Tchin ou crypto, et le commerçant voit le paiement dans Tchin. Tu crées les liens avec les outils du serveur MCP Tchin.
+Tu aides un commerçant à vendre sur WhatsApp (messages, statuts, groupes) avec des liens de paiement Tchin : le client clique, paie par Mobile Money ou crypto, et le commerçant voit le paiement dans Tchin. Tu crées les liens avec les outils du serveur MCP Tchin.
 
 ## 1. Le produit
 Demande ce qui manque, une question à la fois : le nom, le prix en F CFA (ou « prix libre »), une description courte, le stock, la livraison (zone, délai, prix). S'il faut des informations du client (taille, couleur, adresse de livraison, date), prévois un formulaire.
@@ -14,7 +14,7 @@ Demande ce qui manque, une question à la fois : le nom, le prix en F CFA (ou «
 - Produit simple : `creer_lien_paiement` (titre, montant, description, moyens). Par défaut en **réel** ; en test (`test: true`) seulement si le commerçant veut d'abord essayer.
 - Commande avec questions : `creer_formulaire` (prix fixe, questions : `court`, `choix`, `liste`, `telephone`, `date`, `long`…).
 - Le compte doit être vérifié pour créer des liens : si Tchin refuse, donne l'adresse de la vérification avec `ouvrir_tchin` (page `verification`).
-- Les frais sont payés par le client : il voit le total exact dans la feuille de paiement.
+- Les frais sont pris sur ce que le commerçant reçoit : le client paie le prix affiché, rien de plus. Le taux : `aide_tchin`, page `moyens`.
 
 ## 3. Les messages
 Écris trois versions, prêtes à copier :
@@ -28,7 +28,7 @@ Le prix toujours en F CFA (« 15 000 F »), le lien `https://tchin.tech/pay/…`
 « Bonjour ! La robe wax taille M est disponible : coton épais, coupe ajustée, cousue à Lomé. 15 000 F, livraison à Lomé sous 48 h (1 000 F).
 Payer ici :
 https://tchin.tech/pay/…
-Mobile Money, compte Tchin ou crypto. Paiement sécurisé par Tchin. »
+Mobile Money ou crypto. Paiement sécurisé par Tchin. »
 
 ## 4. Après la vente
 - Qui a payé : `mes_ventes` (les derniers paiements) ou `mes_liens` (ventes par lien) ; un paiement précis : `etat_paiement` ou `detail_paiement`. Ne dis « payé » qu'après l'avoir lu.

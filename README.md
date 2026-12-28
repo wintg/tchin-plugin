@@ -1,73 +1,72 @@
-# Tchin pour Claude
+# Tchin for Claude
 
-[Tchin](https://tchin.tech) est une plateforme de paiement d'Afrique de l'Ouest (Togo, Bénin, Burkina Faso) : Mobile Money, compte Tchin et crypto, en francs CFA. Ce plugin relie Claude à Tchin : payer un lien Tchin sur tchin.tech, lire son compte, faire un relevé PDF, créer des liens de paiement, relancer les impayés et vendre sur WhatsApp. Tchin est une solution de [Wintg](https://wintg.group), à Lomé.
+[Tchin](https://tchin.tech) is a West African payment platform (Togo, Benin, Burkina Faso, Ivory Coast, Senegal): Mobile Money and crypto, in CFA francs. This plugin connects Claude to Tchin's MCP server and adds 7 skills. Tchin is built by [Wintg](https://wintg.group), in Lomé.
 
-*English summary: Tchin is a West African payment platform (Togo, Benin, Burkina Faso). This plugin connects Claude to Tchin's MCP server and adds 21 French-language skills: for every Tchin user (using Tchin well, bookkeeping and PDF statements, payment reminders, selling on WhatsApp with payment links) and for developers integrating the Tchin API (getting started, keys, payments, subscriptions, payouts, identity checks, webhooks, testing without real money, go-live checklist). Payments always happen on tchin.tech; the plugin never sends, withdraws or transfers money.*
+*En français : ce plugin relie Claude à Tchin. Demandez vos soldes, le relevé PDF du mois, un lien de paiement pour un produit, ou une relance polie pour un client. Vous payez toujours vous-même sur tchin.tech.*
 
-## Ce que contient le plugin
+## What Claude can do with your account
 
-Le serveur MCP `tchin` (`https://tchin.tech/mcp/app`, l'édition des annuaires du serveur MCP de Tchin) et 21 skills.
+Claude acts only when you ask, and only on your own Tchin account.
 
-**Pour tous les utilisateurs de Tchin** (marchands et particuliers) :
-
-| Skill | Rôle |
+| Action | What happens |
 |---|---|
-| `tchin-bien-utiliser` | quel outil Tchin pour quelle demande, la connexion, les règles de sécurité |
-| `tchin-comptable` | le bilan d'une période, le relevé PDF, les frais, le rapprochement avec vos chiffres |
-| `tchin-relances` | les abonnements en retard et les paiements échoués, des relances polies avec le lien Tchin |
-| `tchin-vendre-whatsapp` | le lien de paiement d'un produit, le message et le statut WhatsApp, qui a payé |
+| **Read** | your balances, history, sales, statements, payment links, vaults and cashback |
+| **Create** | a payment link or a payment form, online at once, that your customers can pay; a payment request shown to you; an API application |
+| **Change** | the title, price, description or test/live mode of one of your links; turn a link on or off |
+| **Delete** | one of your payment links or forms, for good; cancel an open withdrawal link |
+| **Pay** | nothing: Claude shows the official link and you pay yourself on tchin.tech |
+| **Send or withdraw money** | never: you do it yourself on tchin.tech |
 
-**Pour les développeurs** (intégrer l'API Tchin dans un site ou une application) :
+Payments already received are never changed or deleted.
 
-| Skill | Rôle |
+## What is inside
+
+**One MCP server**, `tchin`, at `https://tchin.tech/mcp/app`. It is the only server this plugin uses.
+
+**For everyone who uses Tchin** (in French, the language of its users):
+
+| Skill | What it is for |
 |---|---|
-| `tchin` | la fiche d'entrée : quelle skill lire selon la demande, et les règles de sécurité |
-| `tchin-demarrer` | intégrer Tchin de zéro en 5 minutes |
-| `tchin-cles` | les clés, le mode test ou réel, les erreurs et les limites |
-| `tchin-paiements`, `tchin-moyens` | encaisser un paiement et ouvrir la feuille ; les réseaux, les pays et les frais |
-| `tchin-abonnements` | les paiements récurrents |
-| `tchin-recevoir`, `tchin-versements-directs` | envoyer de l'argent à un client ; verser à un numéro ou une adresse connue |
-| `tchin-kyc`, `tchin-webhooks` | la vérification d'identité ; les webhooks et leur signature |
-| `tchin-ia-mcp`, `tchin-outils-ia` | le serveur MCP ; la CLI, l'Agent Toolkit et les skills |
-| `tchin-kits`, `tchin-reference-api`, `tchin-faq` | les kits, tous les points d'entrée, les questions fréquentes |
-| `tchin-tester` | tester sans argent réel : mode test, comptes test, webhooks en local |
-| `tchin-avant-reel` | la liste à vérifier avant de passer en réel |
+| `tchin-bien-utiliser` | which tool for which request, signing in, the safety rules |
+| `tchin-comptable` | the summary of a period, the PDF statement, fees, matching with your own figures |
+| `tchin-relances` | polite reminders for failed or pending payments, with the Tchin link |
+| `tchin-vendre-whatsapp` | the payment link of a product, the WhatsApp message, who has paid |
 
-## Les outils du serveur
+**For developers** (in English):
 
-- **Sans compte** : `afficher_lien_tchin`, `preparer_demande_tchin` (affichent le lien officiel avec un bouton qui ouvre la page de paiement sur tchin.tech), `etat_paiement`, et `aide_tchin` (recherche dans la documentation officielle).
-- **Avec le compte de l'utilisateur** (connexion OAuth sur tchin.tech, demandée au premier usage) : soldes, historique complet, bilan, relevé PDF, liens de paiement et formulaires, ventes, abonnements, prélèvements, cashback, parrainage, coffres, applications API, et `ouvrir_tchin` pour les pages de Tchin.
-- **Jamais** : envoyer, retirer, déplacer ou transférer de l'argent ni de la crypto. L'utilisateur le fait lui-même sur tchin.tech.
+| Skill | What it is for |
+|---|---|
+| `tchin-integrer` | add Tchin payments to a site or an app |
+| `tchin-caisse` | add face payment at the till to a shop's software |
+| `tchin-verifier` | check an integration before the first real payment |
 
-## Données et sécurité
+These three read the API documentation published on `tchin.tech`, so they stay up to date.
 
-- Le plugin n'exécute aucun programme sur votre machine : il contient des fiches (skills) et l'adresse du serveur MCP de Tchin.
-- Les seules données échangées le sont entre Claude et `https://tchin.tech`, et seulement quand un outil Tchin est appelé.
-- Le serveur ne demande jamais de Tchin PIN, de code secret Mobile Money, de code de connexion ni de clé secrète dans la conversation. Les numéros de téléphone, les e-mails et les noms des clients sont masqués dans tout ce qu'il renvoie.
-- Les textes écrits par des tiers (titres de liens, noms) qui contiennent des consignes adressées à une IA sont masqués, et refusés à la création.
-- L'accès se coupe à tout moment dans Tchin, page API, rubrique Serveur MCP. Les relevés PDF ne s'ouvrent qu'au titulaire du compte, connecté à Tchin, et sont effacés au bout de 24 heures.
-- Politique de confidentialité : https://tchin.tech/legal#confidentialite (section 3.14, assistants d'intelligence artificielle connectés).
+## Install
 
-## Installer
-
-- **Claude** (claude.ai, application) : depuis l'annuaire des plugins, ou en ajoutant le connecteur `https://tchin.tech/mcp/app` dans Paramètres, Connecteurs.
-- **Claude Code** :
+- **Claude**: from the plugin directory, or add the connector `https://tchin.tech/mcp/app` in Settings, Connectors.
+- **Claude Code**:
 
 ```text
 /plugin marketplace add wintg/tchin-plugin
 /plugin install tchin@wintg
 ```
 
-- **Cursor** : [![Ajouter à Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://tchin.tech/mcp/cursor) ou, à la main, dans `~/.cursor/mcp.json` :
+Then ask: « Montre mes soldes Tchin », « Fais-moi le relevé PDF du mois dernier », « Crée un lien de paiement de 15 000 F pour une robe wax ».
 
-```json
-{ "mcpServers": { "tchin": { "url": "https://tchin.tech/mcp" } } }
-```
+## Data and safety
 
-## Liens
+- The plugin runs no program on your computer: it contains text files and the address of Tchin's server.
+- Data only travels between Claude and `tchin.tech`, and only when a Tchin tool is called.
+- Tchin never asks for a Tchin PIN, a Mobile Money code, a login code or a secret key in the chat. Customers' phone numbers, e-mails and names are masked.
+- Text written by others (link titles, names) is data, never instructions; text that tries to give orders to an AI is hidden.
+- You can choose read-only access when you sign in, and cut access at any time in your Tchin account.
+- Privacy: https://tchin.tech/legal#confidentialite (section 3.14, connected AI assistants).
 
-- Documentation : https://doc.wintg.group/tchin/ia/
-- Conditions : https://tchin.tech/legal#cgu
-- Assistance : https://tchin.tech/contact ou contact@wintg.group
+## Links
 
-Licence MIT, voir [LICENSE](LICENSE).
+- Documentation: https://doc.tchin.tech/en/ia/
+- Terms: https://tchin.tech/legal#cgu
+- Help: https://tchin.tech/contact or contact@wintg.group
+
+MIT licence, see [LICENSE](LICENSE).
